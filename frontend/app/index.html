@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Agent</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Inter, Arial, sans-serif;
+            background: #FAFAF7;
+            color: #263238;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Soft ambient background */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #DFF3EE;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.7;
+            top: -180px;
+            left: -160px;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: #FFE4D1;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            bottom: -180px;
+            right: -130px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+
+            width: 90%;
+            max-width: 520px;
+            padding: 42px;
+
+            background: rgba(255, 255, 255, 0.94);
+
+            border: 1px solid #D7E9E5;
+            border-radius: 26px;
+
+            box-shadow:
+                0 20px 60px rgba(45, 91, 85, 0.12),
+                0 0 0 8px rgba(223, 243, 238, 0.45);
+
+            text-align: center;
+        }
+
+        .icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #DFF3EE;
+            border: 1px solid #BBDDD6;
+
+            color: #2F8F83;
+            font-size: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(47, 143, 131, 0.15);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 650;
+            letter-spacing: -1px;
+            color: #263238;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #71807D;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 22px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #startBtn {
+            background: #2F8F83;
+            color: white;
+
+            box-shadow:
+                0 6px 18px rgba(47, 143, 131, 0.25);
+        }
+
+        #startBtn:hover {
+            background: #26796F;
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 9px 22px rgba(47, 143, 131, 0.3);
+        }
+
+        #stopBtn {
+            background: #FFF3EA;
+            color: #A75F3C;
+
+            border: 1px solid #F2CDB8;
+        }
+
+        #stopBtn:hover {
+            background: #FFE4D1;
+            transform: translateY(-2px);
+        }
+
+        .response {
+            text-align: left;
+
+            padding: 20px;
+
+            border-radius: 16px;
+
+            background: #F8FCFB;
+            border: 1px solid #DCEBE8;
+        }
+
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 15px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #2F8F83;
+
+            box-shadow:
+                0 0 8px rgba(47, 143, 131, 0.5);
+        }
+
+        .response-label {
+            color: #55706B;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        audio {
+            width: 100%;
+            height: 42px;
+        }
+
+        .status {
+            margin-top: 18px;
+
+            color: #8A9895;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="icon">
+            🎙
+        </div>
+
+        <h1>AI Voice Agent</h1>
+
+        <p class="subtitle">
+            Speak naturally and let the AI handle the conversation.
+        </p>
+
+        <div class="controls">
+            <button id="startBtn">Start Recording</button>
+            <button id="stopBtn">Stop Recording</button>
+        </div>
+
+        <section class="response">
+
+            <div class="response-header">
+                <span class="status-dot"></span>
+                <span class="response-label">AI Response</span>
+            </div>
+
+            <audio controls></audio>
+
+        </section>
+
+        <p class="status">Ready to listen...</p>
+
+    </main>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

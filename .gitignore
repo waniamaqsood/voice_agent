@@ -1,0 +1,2 @@
+.env
+agent/k8s/secret.yaml
