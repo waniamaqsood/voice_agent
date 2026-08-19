@@ -1,2 +1,8 @@
 .env
 agent/k8s/secret.yaml
+.env
+agent/k8s/secret.yaml
+agent/terraform/.terraform/
+agent/terraform/*.tfstate
+agent/terraform/*.tfstate.*
+agent/terraform/.terraform.lock.hcl
